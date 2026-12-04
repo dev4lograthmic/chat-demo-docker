@@ -1,0 +1,42 @@
+name: 部署到 Vercel
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        type: string
+  workflow_call:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: 安装 Vercel CLI
+        run: npm install --global vercel@latest
+    
+      - name: 下载构建产物（手动）
+        uses: actions/download-artifact@v8
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        with:
+          name: 'build-output'
+          path: dist
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 下载构建产物（自动）
+        uses: actions/download-artifact@v8
+        if: ${{ github.event_name == 'workflow_call' }}
+        with:
+          name: 'build-output'
+          path: dist
+
+      - name: 部署到 Vercel
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy ./dist --prod

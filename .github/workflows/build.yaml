@@ -1,4 +1,4 @@
-name: Build
+name: 构建 chat-demo
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       tag: { required: true, default: main, type: string }
 
 jobs:
-  build:
+  build-chat-demo:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -41,6 +41,3 @@ jobs:
         with:
           name: 'build-output'
           path: dist
-
-
-      

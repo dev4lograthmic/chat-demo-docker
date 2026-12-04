@@ -6,28 +6,27 @@ on:
       tag: 
         required: true
         type: string
+      docker-latest-tag:
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   build:
-    runs-on: ubuntu-latest
     name: 构建 chat-demo
-    steps:
-      - uses: ./.github/workflows/build.yaml
-        with: 
-          tag: ${{ inputs.tag }}
+    uses: ./.github/workflows/build.yaml
+    with: 
+      tag: ${{ inputs.tag }}
   
   build-docker-image:
-    needs: build
-    runs-on: ubuntu-latest
     name: 构建 Docker 镜像
-    steps:
-      - uses: ./.github/workflows/docker-build.yaml
-        with:
-          tag: ${{ inputs.tag }}
+    needs: build
+    uses: ./.github/workflows/docker-build.yaml
+    with:
+      tag: ${{ inputs.tag }}
+      is_latest: ${{ inputs.docker-latest-tag }}
   
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
     name: 部署到 Vercel
-    steps:
-      - uses: ./.github/workflows/vercel-deploy.yaml
+    needs: build
+    uses: ./.github/workflows/vercel-deploy.yaml

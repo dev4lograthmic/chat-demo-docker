@@ -1,0 +1,38 @@
+name: Build Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        default: 'main'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Checkout chat-demo repository
+        uses: actions/checkout@v4
+        with:
+          repository: deepseek-ai/chat-demo
+          ref: ${{ inputs.tag }}
+          path: chat-demo
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          file: ./dockerfile
+          context: ./chat-demo
+          platforms: linux/amd64,linux/arm64
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

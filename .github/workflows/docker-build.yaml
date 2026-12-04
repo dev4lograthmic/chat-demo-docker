@@ -20,7 +20,7 @@ on:
         required: true
         type: string
       is_latest:
-        required: true
+        required: false
         type: boolean
         default: true
 

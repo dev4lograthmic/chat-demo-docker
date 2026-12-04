@@ -5,18 +5,24 @@ on:
     inputs:
       tag:
         required: true
-        default: 'latest'
         type: string
       run_id:
         required: true
         type: string
+      is_latest:
+        required: true
+        type: boolean
+        default: false
 
   workflow_call:
     inputs:
       tag:
         required: true
-        default: 'latest'
         type: string
+      is_latest:
+        required: true
+        type: boolean
+        default: true
 
 jobs:
   build-docker-image:
@@ -57,14 +63,22 @@ jobs:
       - name: 设置 Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: 设置 Docker meta
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/chat-demo
+          tags: |
+            type=raw,value=${{ inputs.tag }}
+            type=raw,value=latest,enable=${{ inputs.is_latest }}
+
       - name: 构建并上传
         uses: docker/build-push-action@v6
         with:
           platforms: linux/amd64,linux/arm64
           context: .
           push: true
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/chat-demo:${{ inputs.tag }}
-            ghcr.io/${{ github.repository_owner }}/chat-demo:latest
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

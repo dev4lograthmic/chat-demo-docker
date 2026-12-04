@@ -41,21 +41,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 下载构建产物（手动）
+      - name: 下载构建产物
         uses: actions/download-artifact@v8
         if: ${{ github.event_name == 'workflow_dispatch' }}
         with:
           name: 'build-output'
           path: dist
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id || github.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 下载构建产物（自动）
-        uses: actions/download-artifact@v8
-        if: ${{ github.event_name == 'workflow_call' }}
-        with:
-          name: 'build-output'
-          path: dist
 
       - name: 设置 QEMU
         uses: docker/setup-qemu-action@v4

@@ -20,7 +20,6 @@ jobs:
     
       - name: 下载构建产物
         uses: actions/download-artifact@v8
-        if: ${{ github.event_name == 'workflow_dispatch' }}
         with:
           name: 'build-output'
           path: dist

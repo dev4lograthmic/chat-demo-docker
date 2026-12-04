@@ -1,3 +1,3 @@
 FROM caddy:2-alpine
-COPY ./dist /usr/share/caddy
+COPY . /usr/share/caddy
 EXPOSE 80

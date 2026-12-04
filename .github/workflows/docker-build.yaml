@@ -39,7 +39,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: chat-demo-image-${{ inputs.tag }}.tar
           path: /tmp/chat-demo-image-${{ inputs.tag }}.tar

@@ -16,7 +16,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout chat-demo repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: deepseek-ai/chat-demo
           ref: ${{ inputs.tag }}

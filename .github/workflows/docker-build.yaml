@@ -16,6 +16,7 @@ on:
       tag:
         required: true
         default: 'latest'
+        type: string
 
 jobs:
   build-docker-image:

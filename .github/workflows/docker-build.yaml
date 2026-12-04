@@ -6,8 +6,10 @@ on:
       tag:
         required: true
         default: 'latest'
+        type: string
       run_id:
         required: true
+        type: string
 
   workflow_call:
     inputs:

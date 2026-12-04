@@ -27,8 +27,13 @@ jobs:
       tag: ${{ inputs.tag }}
       is_latest: ${{ inputs.docker-latest-tag }}
   
-  deploy:
+  deploy-vercel:
     name: 部署到 Vercel
     needs: build
     uses: ./.github/workflows/vercel-deploy.yaml
     secrets: inherit
+
+  deploy-pages:
+    name: 部署到 GitHub Pages
+    needs: build
+    uses: ./.github/workflows/pages-deploy.yaml

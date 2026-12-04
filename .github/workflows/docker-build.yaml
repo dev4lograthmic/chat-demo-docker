@@ -51,6 +51,12 @@ jobs:
           name: 'build-output'
           path: dist
 
+      - name: 调试：查看下载的产物结构
+        run: |
+          ls -la
+          ls -la dist/
+          find . -name "index.html" -o -name "*.js" | head -20
+
       - name: 设置 QEMU
         uses: docker/setup-qemu-action@v3
 

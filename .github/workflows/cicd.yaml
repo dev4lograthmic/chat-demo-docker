@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 构建 chat-demo
     steps:
-      - uses: $/.github/workflows/build.yaml
+      - uses: ./.github/workflows/build.yaml
         with: 
           tag: ${{ inputs.tag }}
   
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 构建 Docker 镜像
     steps:
-      - uses: $/.github/workflows/docker-build.yaml
+      - uses: ./.github/workflows/docker-build.yaml
         with:
           tag: ${{ inputs.tag }}
   
@@ -30,4 +30,4 @@ jobs:
     runs-on: ubuntu-latest
     name: 部署到 Vercel
     steps:
-      - uses: $/.github/workflows/vercel-deploy.yaml
+      - uses: ./.github/workflows/vercel-deploy.yaml
